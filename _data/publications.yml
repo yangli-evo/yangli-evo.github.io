@@ -31,6 +31,7 @@
   venue: Science Advances
   year: 2026
   authors: Ding S, Mahilkar A, <b>Li, Yang</b>, Zhang J
+  url: https://doi.org/10.1126/sciadv.adj6957
   image: /images/SA2026.png
   highlights:
     - Mutation accumulation in 11 yeast strains across 3 environments (>9,000 mutations).
@@ -41,6 +42,7 @@
   venue: New Phytologist
   year: 2026
   authors: Zhao Z, Zhou S, Zhang J, Xu Y, Wang A, Liu H, Zai W, Huang S, <b>Li, Yang</b>, Shao S, Foyer CH, Shi K, Ding S
+  url: https://doi.org/10.1111/nph.71770
   image: /images/NP2026.png
   highlights:
     - In tomato, high nitrogen increases CPK28-mediated phosphorylation of glutamine synthetase GS2 at S334, which lowers lignin content.

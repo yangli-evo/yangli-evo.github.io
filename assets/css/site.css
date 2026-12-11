@@ -140,7 +140,7 @@ main { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
 
 /* Sections */
 .section { padding: 48px 0; border-top: 1px solid var(--line); }
-.section h2 { font-size: 1.55rem; font-weight: 700; color: var(--accent); margin-bottom: 24px; }
+.section h2 { font-size: 1.55rem; font-weight: 700; color: var(--text); margin-bottom: 24px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 .section-head h2 { margin: 0; }
 
@@ -164,6 +164,7 @@ main { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
 .timeline li:last-child { border-bottom: 0; }
 .timeline li > div::before { content: "\25C6"; color: var(--accent); margin-right: 6px; font-size: .8em; }
 .timeline time, .plain-list time { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.timeline a { color: var(--text); font-weight: 700; }
 .timeline li.is-paper div::after {
   content: "Paper"; display: inline-block; margin-left: 8px; padding: 0 7px;
   border-radius: 4px; background: var(--accent-soft); color: var(--accent);
