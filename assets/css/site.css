@@ -201,9 +201,9 @@ main { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
 .authors { margin: 6px 0 2px; font-size: .9rem; color: var(--muted); }
 .authors b { color: var(--text); font-weight: 600; }
 .venue { margin: 0; font-size: .9rem; }
-.venue em { color: var(--highlight); font-style: normal; font-weight: 600; }
+.venue em { color: var(--text); font-style: normal; font-weight: 700; }
 details { margin-top: 8px; font-size: .9rem; }
-summary { cursor: pointer; color: var(--accent); font-weight: 500; width: fit-content; }
+summary { cursor: pointer; color: var(--text); font-weight: 500; width: fit-content; }
 details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 details li + li { margin-top: 4px; }
 
@@ -241,6 +241,7 @@ details li + li { margin-top: 4px; }
   display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 4px;
   background: var(--accent-soft); color: var(--accent); font-size: .75rem; font-weight: 500;
 }
+.venue .note { background: var(--line); color: var(--text); }
 .muted { color: var(--muted); }
 
 .footer {
