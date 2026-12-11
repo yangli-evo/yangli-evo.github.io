@@ -4,9 +4,11 @@
   --text: #3e3e3e;
   --muted: #6e6e6e;
   --line: #e6e6e6;
-  --accent: #d16f2a;
-  --accent-soft: #fbeee4;
-  --highlight: #d16f2a;
+  --accent: #1a73e8;
+  --accent-soft: #e8f0fe;
+  --highlight: #1a73e8;
+  --bar: linear-gradient(135deg, #4c8df6 0%, #1a73e8 100%);
+  --bar-hover: rgba(255, 255, 255, .16);
   --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 4px 14px rgba(0, 0, 0, .06);
   --serif: Verdana, Geneva, Tahoma, sans-serif;
   --sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -16,27 +18,31 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #171310;
-    --surface: #201a16;
-    --text: #eee6df;
-    --muted: #a89c92;
-    --line: #352c25;
-    --accent: #e8925a;
-    --accent-soft: #3a2a1f;
-    --highlight: #f0c08f;
+    --bg: #131518;
+    --surface: #1b1e23;
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --line: #2d3138;
+    --accent: #8ab4f8;
+    --accent-soft: #1e2a3d;
+    --highlight: #8ab4f8;
+    --bar: linear-gradient(135deg, #2b5fb8 0%, #1a4fa8 100%);
+    --bar-hover: rgba(255, 255, 255, .12);
     --shadow: none;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #171310;
-  --surface: #201a16;
-  --text: #eee6df;
-  --muted: #a89c92;
-  --line: #352c25;
-  --accent: #e8925a;
-  --accent-soft: #3a2a1f;
-  --highlight: #f0c08f;
+  --bg: #131518;
+  --surface: #1b1e23;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --line: #2d3138;
+  --accent: #8ab4f8;
+  --accent-soft: #1e2a3d;
+  --highlight: #8ab4f8;
+  --bar: linear-gradient(135deg, #2b5fb8 0%, #1a4fa8 100%);
+  --bar-hover: rgba(255, 255, 255, .12);
   --shadow: none;
   color-scheme: dark;
 }
@@ -70,8 +76,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.25;
 .topbar-inner {
   max-width: calc(var(--width) - 48px); margin: 0 auto; padding: 0 6px 0 0;
   height: 52px; display: flex; align-items: stretch; gap: 0;
-  background: #333; border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  background: var(--bar); border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(26, 115, 232, .25);
 }
 .nav { display: flex; gap: 0; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
@@ -80,16 +86,16 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.25;
   border-bottom: 3px solid transparent; border-top: 3px solid transparent;
   color: #fff; font-size: .98rem; white-space: nowrap;
 }
-.nav a:first-child { border-radius: 6px 0 0 6px; }
-.nav a:hover { background: #111; color: #fff; text-decoration: none; }
-.nav a.is-current { border-bottom-color: var(--accent); color: #fff; }
+.nav a:first-child { border-radius: 10px 0 0 10px; }
+.nav a:hover { background: var(--bar-hover); color: #fff; text-decoration: none; }
+.nav a.is-current { border-bottom-color: #fff; color: #fff; }
 .theme-toggle {
   flex: none; align-self: center; margin-left: auto; width: 34px; height: 34px; border-radius: 50%;
-  border: 0; background: transparent; color: #ddd;
+  border: 0; background: transparent; color: rgba(255, 255, 255, .85);
   display: grid; place-items: center; cursor: pointer;
 }
 .theme-toggle svg { width: 16px; height: 16px; fill: currentColor; }
-.theme-toggle:hover { color: #fff; background: #111; }
+.theme-toggle:hover { color: #fff; background: var(--bar-hover); }
 
 main { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
 
@@ -174,6 +180,12 @@ main { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
   overflow: hidden; aspect-ratio: 4 / 3;
 }
 .pub-media img, .pub-media video { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* Video + cartoon pair: video plays, then fades to the image, then back */
+.pub-media.is-swap { position: relative; }
+.pub-media.is-swap img, .pub-media.is-swap video { position: absolute; inset: 0; transition: opacity .6s ease; }
+.pub-media.is-swap img { opacity: 0; }
+.pub-media.is-swap.show-image img { opacity: 1; }
+.pub-media.is-swap.show-image video { opacity: 0; }
 .pub h4 { font-size: 1.08rem; }
 .pub h4 a { color: var(--text); }
 .pub h4 a:hover { color: var(--accent); }
@@ -190,7 +202,7 @@ details li + li { margin-top: 4px; }
 .zoom {
   position: fixed; top: 50%; z-index: 50; pointer-events: none;
   background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
-  box-shadow: 0 24px 60px rgba(60, 35, 15, .25);
+  box-shadow: 0 24px 60px rgba(26, 60, 120, .22);
   opacity: 0; transform: translateY(-50%) scale(.92); transform-origin: left center;
   transition: opacity .18s ease, transform .18s ease;
 }

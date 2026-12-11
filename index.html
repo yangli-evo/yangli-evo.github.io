@@ -83,8 +83,11 @@ layout: default
       {% if pub.video or pub.image %}{% assign media = true %}{% else %}{% assign media = false %}{% endif %}
       <article class="pub{% unless media %} no-media{% endunless %}">
         {% if media %}
-        <a class="pub-media"{% if link %} href="{{ link }}"{% endif %} tabindex="-1" aria-hidden="true">
-          {% if pub.video %}
+        <a class="pub-media{% if pub.video and pub.image %} is-swap{% endif %}"{% if link %} href="{{ link }}"{% endif %} tabindex="-1" aria-hidden="true">
+          {% if pub.video and pub.image %}
+          <video src="{{ pub.video | relative_url }}" poster="{{ pub.image | relative_url }}" autoplay muted playsinline preload="auto"></video>
+          <img src="{{ pub.image | relative_url }}" alt="" loading="lazy">
+          {% elsif pub.video %}
           <video src="{{ pub.video | relative_url }}" autoplay loop muted playsinline preload="metadata"></video>
           {% else %}
           <img src="{{ pub.image | relative_url }}" alt="" loading="lazy">
