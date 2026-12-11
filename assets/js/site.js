@@ -24,23 +24,46 @@
     });
   });
 
-  // Publication filter
-  var buttons = document.querySelectorAll('.filter button');
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      var leadOnly = btn.dataset.filter === 'lead';
-      document.querySelectorAll('.year-group').forEach(function (group) {
-        var visible = 0;
-        group.querySelectorAll('.pub').forEach(function (pub) {
-          var show = !leadOnly || pub.dataset.lead === 'true';
-          pub.hidden = !show;
-          if (show) visible++;
+  // Hover zoom: publication figures open on the left (~3.5x),
+  // mentoring photos open in the centre of the screen (~1.8x)
+  if (matchMedia('(hover: hover) and (min-width: 681px)').matches) {
+    var zoom = document.createElement('div');
+    zoom.className = 'zoom';
+    zoom.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(zoom);
+
+    var attachZoom = function (selector, scale, centred) {
+      document.querySelectorAll(selector).forEach(function (media) {
+        var src = media.querySelector('img, video');
+        if (!src) return;
+        media.addEventListener('mouseenter', function () {
+          var copy = src.cloneNode(true);
+          if (copy.tagName === 'VIDEO') { copy.muted = true; copy.play && copy.play(); }
+          zoom.innerHTML = '';
+          zoom.appendChild(copy);
+          var margin = 24, pad = 22;
+          var nw = src.naturalWidth || src.videoWidth || 4;
+          var nh = src.naturalHeight || src.videoHeight || 3;
+          var ratio = nw / nh;
+          var availW = window.innerWidth - 2 * margin - pad;
+          var availH = window.innerHeight - 2 * margin - pad;
+          var factor = parseFloat(media.dataset.zoom) || scale;
+          var w = Math.min(availW, availH * ratio, media.getBoundingClientRect().width * factor);
+          copy.style.width = Math.round(w) + 'px';
+          copy.style.height = Math.round(w / ratio) + 'px';
+          zoom.classList.toggle('is-centred', centred);
+          zoom.style.left = centred ? '' : margin + 'px';
+          zoom.classList.add('is-open');
         });
-        group.classList.toggle('is-empty', visible === 0);
+        media.addEventListener('mouseleave', function () {
+          zoom.classList.remove('is-open');
+        });
       });
-    });
-  });
+    };
+    attachZoom('.pub-media', 3.5, false);
+    attachZoom('.group-photo a', 1.8, true);
+    window.addEventListener('scroll', function () { zoom.classList.remove('is-open'); }, { passive: true });
+  }
 
   // Highlight current section in the nav
   var links = document.querySelectorAll('.nav a');

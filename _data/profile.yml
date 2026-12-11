@@ -8,35 +8,68 @@ email: yangli.evo@gmail.com
 
 links:
   - label: Google Scholar
+    icon: scholar
     url: https://scholar.google.com/citations?hl=en&user=npqv4VIAAAAJ
-  - label: ORCID
-    url: https://orcid.org/0000-0003-2530-7167
   - label: LinkedIn
+    icon: linkedin
     url: https://www.linkedin.com/in/yangli-evo/
   - label: X / Twitter
+    icon: x
     url: https://x.com/PhyloAlex
-  - label: UMich Profile
-    url: https://prod.lsa.umich.edu/eeb/people/postdoctoral-fellows/yang-li.html
+
 
 bio: >-
-  I am a Postdoctoral Fellow at the University of Michigan, working with
-  [Prof. Jianzhi Zhang](https://websites.umich.edu/~zhanglab/Research.html).
-  I use computational biology to study the mechanisms and processes that shape
-  biological evolution. I am always happy to discuss collaborations, so feel free
-  to get in touch.
+  I am a Postdoctoral Fellow at the University of Michigan since 2023, where I
+  study how genomes generate and sustain adaptive innovation. I combine
+  genomics, evolutionary theory, and machine learning to ask how new genes are
+  integrated, how mutation and epistasis shape adaptive paths, and how
+  environments set the pace of adaptation.
+
+keywords:
+  - Adaptive evolution
+  - Horizontal gene transfer
+  - Fitness landscapes
+  - Epistasis
+  - Multinucleotide mutations
+  - Gene expression evolution
+  - Comparative genomics
+  - Machine learning
 
 interests:
-  - title: Genome Evolution & Phylogenetics
+  - title: Genetic Novelty & Horizontal Gene Transfer
     text: >-
-      Large-scale genomic data to resolve relationships among species and to
-      understand how genome rearrangements and duplications drive diversity and
-      adaptation.
-  - title: Fitness Landscapes
-    text: >-
-      Landscape navigability, accessibility of high peaks, epistasis, and the
-      adaptive walks that determine evolutionary trajectories.
-  - title: Horizontal Gene Transfer
-    text: >-
-      How foreign genes enter, integrate, and adapt within host genomes, and how
-      these transfers reshape genomic diversity and the tree of life.
+      How genomes accommodate genetic novelty: horizontally acquired genes are
+      widespread in insects and become integrated into host regulatory systems,
+      venom, and behavior. Which new genes are retained, and how do they become
+      functional?
     link: /pdf/Cell2022.pdf
+  - title: Fitness Landscapes & Predictability of Adaptation
+    text: >-
+      How epistasis and mutation shape the paths open to selection: the
+      accessibility of high fitness peaks, multinucleotide mutations that escape
+      local optima, and how changing environments set the timescale of
+      adaptation.
+  - title: Molecular Phenotypes & AI for Genomics
+    text: >-
+      How genetic perturbations translate into transcriptomic and proteomic
+      phenotypes, and how machine learning and agentic AI can uncover
+      regulatory programs and predict functional consequences.
+
+mentoring:
+  photos:
+    - src: /images/UROP_group_2026.jpg
+      caption: My UROP undergraduate research group at the University of Michigan.
+      ratio: 2.31
+      zoom: 1.8
+    - src: /images/UROP_mentor_award_2026.jpg
+      caption: Receiving the UROP Outstanding Research Mentor Award (2026).
+      ratio: 1.33
+      zoom: 2.7
+  text: >-
+    I mentor undergraduate researchers through the Undergraduate Research
+    Opportunity Program (UROP) and MIDAS on projects spanning fitness
+    landscapes, multinucleotide mutations, horizontal gene transfer, protein
+    stability prediction, gene regulatory networks, and AI agents for
+    bioinformatics. Students have presented their work at the UROP Symposium
+    and ISMB 2026, earning two Blue Ribbon awards. I received the UROP
+    Outstanding Research Mentor Award in 2026.

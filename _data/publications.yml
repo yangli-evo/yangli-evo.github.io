@@ -1,6 +1,51 @@
 # Newest first.
-# `lead: true` marks papers where Yang Li is first or co-corresponding author.
-# Use `image:` for a figure or `video:` for a short clip.
+# Use `image:` for a figure or `video:` for a short clip (both optional).
+# `pdf:` links a local PDF; `url:` links the journal / preprint page instead.
+# `status:` adds a small tag, e.g. In press, Preprint.
+
+- title: Multinucleotide mutations enable escape from local optima on rugged adaptive landscapes
+  venue: Nature Communications
+  year: 2026
+  status: In press
+  authors: <b>Li Y</b>, Zhang J
+  image: /images/NC2026.png
+  highlights:
+    - Adaptive walks driven by single-nucleotide mutations are often trapped at local optima on rugged fitness landscapes.
+    - About 3% of point mutations are multinucleotide mutations (MNMs) that alter several nearby nucleotides at once.
+    - Theory, simulations on House-of-Cards, Rough Mount Fuji and NK models, and 1,143 empirical landscapes show that even rare MNMs help walks escape local optima and reach high peaks.
+    - Rugged landscapes are therefore far more navigable than previously recognized.
+
+- title: Navigability of thousands of adaptive landscapes of RNA and protein expressions by trans-regulatory mutations
+  venue: Molecular Biology and Evolution
+  year: 2026
+  status: In press
+  authors: <b>Li Y</b>, Zhang J
+  image: /images/MBE2026.png
+  highlights:
+    - Built 5,923 mRNA and 446 protein expression landscapes from 16 yeast strains carrying all combinations of four trans-regulatory mutations.
+    - These landscapes are significantly more navigable than shuffled null models.
+    - Posttranscriptional buffering makes protein expression landscapes even more navigable, with more open adaptive paths and less sign epistasis.
+    - High navigability may help explain why gene expression change is a prominent mechanism of adaptation.
+
+- title: Spontaneous mutation rate and spectrum are modulated by organismal fitness
+  venue: Science Advances
+  year: 2026
+  authors: Ding S, Mahilkar A, <b>Li Y</b>, Zhang J
+  image: /images/SA2026.png
+  highlights:
+    - Mutation accumulation in 11 yeast strains across 3 environments (>9,000 mutations).
+    - Rates of all mutation types decline as organismal fitness increases.
+    - Fitness also shapes the mutation spectrum, with implications for adaptation and genetic load.
+
+- title: A CPK28-GS2 phosphorylation switch uncouples nitrogen-promoted growth from disease susceptibility
+  venue: New Phytologist
+  year: 2026
+  authors: Zhao Z, Zhou S, Zhang J, Xu Y, Wang A, Liu H, Zai W, Huang S, <b>Li Y</b>, Shao S, Foyer CH, Shi K, Ding S
+  image: /images/NP2026.png
+  highlights:
+    - In tomato, high nitrogen increases CPK28-mediated phosphorylation of glutamine synthetase GS2 at S334, which lowers lignin content.
+    - Reduced lignin makes high-nitrogen plants more susceptible to the bacterial wilt pathogen <i>Ralstonia solanacearum</i>.
+    - Gene-edited GS2<sup>S334A</sup> plants block this phosphorylation, keeping lignin high and enhancing resistance without a growth penalty.
 
 - title: A bacterial gene acquired by parasitoid wasps contributes to venom secretion against host defence
   venue: EMBO Journal
@@ -12,6 +57,57 @@
     - Systematic identification of 19 horizontally acquired genes in five <i>Leptopilina</i> parasitoid wasps.
     - A prokaryotic-type gene, <i>PTCDS</i>, transferred from Rickettsiaceae bacteria, is required for proper venom storage in <i>L. heterotoma</i> and <i>L. syphax</i>.
     - <i>PTCDS</i> acts in venom gland cells to regulate vesicle-mediated venom secretion, suppressing the host encapsulation response.
+
+- title: "When search becomes memory: accelerating robot design discovery with self-evolving skills"
+  venue: EMNLP
+  year: 2026
+  authors: Wang Y, Xu X, <b>Li Y</b>, Huang X
+  url: https://arxiv.org/abs/2605.25832
+  pdf: /pdf/EMNLP2026.pdf
+  image: /images/EMNLP2026.png
+  highlights:
+    - Most LLM-driven evolutionary robot design is memoryless, so simulator results are not kept as reusable knowledge.
+    - Auto-Robotist distills search traces into an inspectable natural-language skill library of structural archetypes and evidence-grounded rules.
+    - Across seven EvoGym tasks, it improves cold-start 5&times;5 search and transfers learned skills to 10&times;10 designs, matching or beating a genetic algorithm on every task.
+
+- title: Agentic AI uncovers conserved cross-tissue protein co-abundance programs inaccessible to single-dataset analysis
+  venue: arXiv
+  year: 2026
+  status: Preprint
+  authors: Wu D, Guan R, Xie Q, <b>Li Y</b>, Wang H
+  url: https://arxiv.org/abs/2608.28990
+  pdf: /pdf/CoAbundance2026.pdf
+  image: /images/CoAbundance2026.png
+  highlights:
+    - An LLM-agent framework compares tissue-specific protein co-abundance networks using expression, interaction, pathway, disease and literature evidence.
+    - Across all 820 pairs of 41 human tissues and fluids, it identified 1,833 conserved co-abundance clusters in 406 tissue pairs.
+    - Highlights non-obvious links such as skin&ndash;bone marrow and colon&ndash;breast, and proposes a brain&ndash;gut extracellular-vesicle/redox axis.
+
+- title: Joint modeling of multi-timepoint spatial observations for time-resolved spatial-unit-specific gene regulatory network inference
+  venue: bioRxiv
+  year: 2026
+  status: Preprint
+  authors: Jiang Y, Li Y, Xie Q, <b>Li Y</b>, Wang H
+  url: https://doi.org/10.64898/2026.07.28.738702
+  pdf: /pdf/SpaTemGRN2026.pdf
+  image: /images/SpaTemGRN2026.png
+  highlights:
+    - SpaTemGRN infers spatial-unit-specific gene regulatory networks from spatiotemporal transcriptomics without predefined regulatory priors.
+    - In an Alzheimer&rsquo;s disease mouse model, it reveals region- and age-dependent strengthening of complement&ndash;glia regulatory coupling.
+    - In the developing mouse brain, it finds progressively sharpening, spatially segregated regulatory programs, and it outperforms four existing methods on simulated data.
+
+- title: "SCTA: an agentic framework for stable and interpretable target gene discovery from single-cell RNA sequencing"
+  venue: arXiv
+  year: 2026
+  status: Preprint
+  authors: Chen S, Zhu C, Zhang Y, <b>Li Y</b>, Xie Q, Wang H
+  url: https://arxiv.org/abs/2607.23821
+  pdf: /pdf/SCTA2026.pdf
+  image: /images/SCTA2026.png
+  highlights:
+    - SCTA is a fully autonomous multi-agent framework for end-to-end target gene discovery from single-cell RNA-seq data.
+    - Specialized agents handle preprocessing, annotation, insight, filtering and review, with biological knowledge as a structural constraint.
+    - Target gene selection converges stably across independent runs, and case studies recover coherent disease-specific mechanisms.
 
 - title: Fruit flies exploit behavioral fever as a defense strategy against parasitic insects
   venue: Science Advances
@@ -29,7 +125,6 @@
   venue: Molecular Biology and Evolution
   year: 2025
   authors: <b>Li Y</b>, Zhang J
-  lead: true
   pdf: /pdf/MBE2025.pdf
   image: /images/MBE2025.png
   highlights:
@@ -42,7 +137,6 @@
   venue: Genome Research
   year: 2025
   authors: <b>Li Y</b>, Zhang J
-  lead: true
   pdf: /pdf/GR2025.pdf
   image: /images/P-gr.png
   highlights:
@@ -75,9 +169,8 @@
   venue: Cell
   year: 2022
   authors: <b>Li Y</b>, Liu Z, Liu C, Shi Z, Pang L, Chen C, Chen Y, Pan R, Zhou W, Chen XX, Rokas A, Huang J, Shen XX
-  lead: true
   pdf: /pdf/Cell2022.pdf
-  video: /images/Cell_video.mp4
+  image: /images/Cell2022_cartoon.png
   highlights:
     - Genome-scale screen for horizontal gene transfer across 218 insect genomes.
     - Lepidopterans carry, on average, the most horizontally acquired genes.
@@ -88,7 +181,6 @@
   venue: Developmental & Comparative Immunology
   year: 2021
   authors: <b>Li Y</b>, Zhang J, Zhao S, Wu X
-  lead: true
   pdf: /pdf/DCI.pdf
   image: /images/DCI.png
   highlights:
@@ -100,7 +192,6 @@
   venue: Virus Research
   year: 2020
   authors: <b>Li Y</b>, Zhang J, Kong X, Chen N, Zeng X, Wu X
-  lead: true
   pdf: /pdf/VR.pdf
   image: /images/VR.png
   highlights:

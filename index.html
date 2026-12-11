@@ -3,15 +3,14 @@ layout: default
 ---
 {% assign p = site.data.profile %}
 {% assign pubs = site.data.publications %}
-{% assign lead_pubs = pubs | where: "lead", true %}
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top">{{ p.name }}</a>
     <nav class="nav" aria-label="Sections">
       <a href="#research">Research</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
+      <a href="#mentoring">Mentoring</a>
       <a href="#honors">Honors</a>
       <a href="#education">Education</a>
     </nav>
@@ -23,18 +22,25 @@ layout: default
 
 <main id="main">
   <section class="hero" id="top">
-    <img class="portrait" src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="220" height="228">
+    <div class="hero-side">
+      <img class="portrait" src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="220" height="228">
+      <ul class="links">
+        <li><a class="ic-email" href="mailto:{{ p.email }}">{% include icon.html name="email" %}<span>{{ p.email }}</span></a></li>
+        {% for l in p.links %}
+        <li><a class="ic-{{ l.icon }}" href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html name=l.icon %}<span>{{ l.label }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
     <div class="hero-text">
       <p class="eyebrow">{{ p.role }} · {{ p.institution }}</p>
       <h1>{{ p.name }}</h1>
       <p class="affil">{{ p.department }}<br>{{ p.location }}</p>
       <div class="bio">{{ p.bio | markdownify }}</div>
-      <ul class="links">
-        <li><a class="link-primary" href="mailto:{{ p.email }}">{{ p.email }}</a></li>
-        {% for l in p.links %}
-        <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></li>
-        {% endfor %}
+      {% if p.keywords %}
+      <ul class="keywords">
+        {% for k in p.keywords %}<li>{{ k }}</li>{% endfor %}
       </ul>
+      {% endif %}
     </div>
   </section>
 
@@ -69,29 +75,26 @@ layout: default
   <section id="publications" class="section">
     <div class="section-head">
       <h2>Publications</h2>
-      <div class="filter" role="group" aria-label="Filter publications">
-        <button type="button" class="is-active" data-filter="all">All <span>{{ pubs.size }}</span></button>
-        <button type="button" data-filter="lead">First author <span>{{ lead_pubs.size }}</span></button>
-      </div>
     </div>
 
-    {% assign years = pubs | group_by: "year" %}
-    {% for y in years %}
-    <div class="year-group">
-      <h3 class="year">{{ y.name }}</h3>
-      {% for pub in y.items %}
-      <article class="pub" data-lead="{% if pub.lead %}true{% else %}false{% endif %}">
-        <a class="pub-media" href="{{ pub.pdf | relative_url }}" tabindex="-1" aria-hidden="true">
+    <div class="pub-list">
+      {% for pub in pubs %}
+      {% if pub.pdf %}{% assign link = pub.pdf | relative_url %}{% else %}{% assign link = pub.url %}{% endif %}
+      {% if pub.video or pub.image %}{% assign media = true %}{% else %}{% assign media = false %}{% endif %}
+      <article class="pub{% unless media %} no-media{% endunless %}">
+        {% if media %}
+        <a class="pub-media"{% if link %} href="{{ link }}"{% endif %} tabindex="-1" aria-hidden="true">
           {% if pub.video %}
           <video src="{{ pub.video | relative_url }}" autoplay loop muted playsinline preload="metadata"></video>
           {% else %}
           <img src="{{ pub.image | relative_url }}" alt="" loading="lazy">
           {% endif %}
         </a>
+        {% endif %}
         <div class="pub-body">
-          <h4><a href="{{ pub.pdf | relative_url }}">{{ pub.title }}</a></h4>
+          <h4>{% if link %}<a href="{{ link }}"{% unless pub.pdf %} target="_blank" rel="noopener"{% endunless %}>{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>
           <p class="authors">{{ pub.authors }}</p>
-          <p class="venue"><em>{{ pub.venue }}</em>, {{ pub.year }} · <a href="{{ pub.pdf | relative_url }}">PDF</a></p>
+          <p class="venue"><em>{{ pub.venue }}</em>, {{ pub.year }}{% if pub.status %} <span class="note">{{ pub.status }}</span>{% endif %}{% if pub.pdf %} · <a href="{{ link }}">PDF</a>{% elsif pub.url %} · <a href="{{ link }}" target="_blank" rel="noopener">Link</a>{% endif %}</p>
           {% if pub.highlights %}
           <details>
             <summary>Key findings</summary>
@@ -104,8 +107,24 @@ layout: default
       </article>
       {% endfor %}
     </div>
-    {% endfor %}
   </section>
+
+  {% if p.mentoring %}
+  <section id="mentoring" class="section">
+    <h2>Mentoring</h2>
+    <p class="mentoring-text">{{ p.mentoring.text }}</p>
+    <div class="photo-row">
+      {% for ph in p.mentoring.photos %}
+      <figure class="group-photo" style="flex: {{ ph.ratio }} 1 0;">
+        <a href="{{ ph.src | relative_url }}" target="_blank" rel="noopener"{% if ph.zoom %} data-zoom="{{ ph.zoom }}"{% endif %}>
+          <img src="{{ ph.src | relative_url }}" alt="{{ ph.caption }}" loading="lazy">
+        </a>
+        <figcaption>{{ ph.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <div class="two-col">
     <section id="honors" class="section">
